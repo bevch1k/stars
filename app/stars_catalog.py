@@ -18,7 +18,7 @@ class StarsPackage:
     text_emoji: str
 
 
-MIN_CUSTOM_STARS = 50
+MIN_CUSTOM_STARS = 100
 MAX_CUSTOM_STARS = 100_000
 STARS_UNIT_PRICE_RUB = 1.14
 _APPROX_USD_RUB = 98.0
@@ -46,17 +46,6 @@ _STARS_FEATURES = (
 )
 
 STARS_PACKAGES: tuple[StarsPackage, ...] = (
-    StarsPackage(
-        slug="stars_50",
-        name="50 TG Stars",
-        button_label="50 · 57 ₽",
-        price_rub=57,
-        price_usdt=0.58,
-        short_description="Пополнение баланса на 50 Telegram Stars",
-        features=_STARS_FEATURES,
-        button_icon_id=ButtonIcons.STARS,
-        text_emoji=TextEmojis.STARS_ITEM,
-    ),
     StarsPackage(
         slug="stars_100",
         name="100 TG Stars",

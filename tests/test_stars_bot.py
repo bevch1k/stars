@@ -35,7 +35,7 @@ from app.text_crypto import obfuscate_plain
 class TestStarsBot(unittest.TestCase):
     def test_stars_keyboards(self) -> None:
         stars_kb = get_stars_packages_keyboard()
-        self.assertEqual(stars_kb.inline_keyboard[0][0].callback_data, "sp:pkg:stars_50")
+        self.assertEqual(stars_kb.inline_keyboard[0][0].callback_data, "sp:pkg:stars_100")
         self.assertEqual(stars_kb.inline_keyboard[-1][0].text, obfuscate_plain("Своё Количество"))
         self.assertEqual(stars_kb.inline_keyboard[-1][0].style, "success")
         self.assertEqual(stars_kb.inline_keyboard[-1][0].icon_custom_emoji_id, ButtonIcons.CUSTOM_STARS)
@@ -48,21 +48,21 @@ class TestStarsBot(unittest.TestCase):
         self.assertEqual(recipient_kb.inline_keyboard[0][0].callback_data, "sp:self")
         self.assertEqual(recipient_kb.inline_keyboard[1][0].callback_data, "menu:stars")
 
-        detail_kb = get_stars_package_detail_keyboard(STARS_PACKAGE_BY_SLUG["stars_50"])
+        detail_kb = get_stars_package_detail_keyboard(STARS_PACKAGE_BY_SLUG["stars_100"])
         self.assertEqual(detail_kb.inline_keyboard[0][0].style, "success")
-        self.assertEqual(detail_kb.inline_keyboard[0][0].callback_data, "sp:pay:stars_50")
-        self.assertEqual(detail_kb.inline_keyboard[1][0].callback_data, "sp:pkg:stars_50")
+        self.assertEqual(detail_kb.inline_keyboard[0][0].callback_data, "sp:pay:stars_100")
+        self.assertEqual(detail_kb.inline_keyboard[1][0].callback_data, "sp:pkg:stars_100")
 
-        currency_kb = get_currency_keyboard(1, "stars_50", 0.58, 0.6, 57)
-        self.assertEqual(currency_kb.inline_keyboard[0][0].text, obfuscate_plain("Оплатить 57 RUB"))
-        self.assertEqual(currency_kb.inline_keyboard[-1][0].callback_data, "sp:info:stars_50")
+        currency_kb = get_currency_keyboard(1, "stars_100", 1.16, 1.2, 114)
+        self.assertEqual(currency_kb.inline_keyboard[0][0].text, obfuscate_plain("Оплатить 114 RUB"))
+        self.assertEqual(currency_kb.inline_keyboard[-1][0].callback_data, "sp:info:stars_100")
 
     def test_stars_texts_and_pricing(self) -> None:
-        self.assertEqual(calculate_stars_price_rub(50), 57)
+        self.assertEqual(calculate_stars_price_rub(100), 114)
         self.assertEqual(calculate_stars_price_rub(350), 399)
         self.assertEqual(calculate_rub_amount(5.0, 98.4), 490)
         self.assertIn(ButtonIcons.STARS, build_stars_list_text())
-        self.assertIn("5883964170268840032", build_stars_package_text("stars_50", "tester"))
+        self.assertIn("5883964170268840032", build_stars_package_text("stars_100", "tester"))
         self.assertIn("5778318458802409852", build_custom_stars_text(350, 399, "tester"))
 
 
