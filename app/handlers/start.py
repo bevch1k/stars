@@ -6,6 +6,7 @@ from aiogram.types import CallbackQuery, Message
 from app.database import upsert_user
 from app.emoji import TextEmojis, tg_emoji
 from app.keyboards.main_menu import get_back_to_menu_keyboard, get_main_menu_keyboard
+from app.keyboards.stars import get_stars_packages_keyboard
 from app.text_crypto import obfuscate_html
 
 router = Router(name="start")
@@ -51,7 +52,9 @@ MORE_TEXT = (
 
 @router.message(CommandStart())
 async def cmd_start(message: Message, state: FSMContext, db_path: str) -> None:
-    """Register user and display the main menu."""
+    """Register user and display the TG Stars packages menu."""
+    from app.handlers.stars import build_stars_list_text
+
     await state.clear()
     user = message.from_user
     if user is not None:
@@ -63,8 +66,9 @@ async def cmd_start(message: Message, state: FSMContext, db_path: str) -> None:
         )
 
     await message.answer(
-        text=MAIN_MENU_TEXT,
-        reply_markup=get_main_menu_keyboard(),
+        text=build_stars_list_text(),
+        reply_markup=get_stars_packages_keyboard(),
+        disable_web_page_preview=True,
     )
 
 
