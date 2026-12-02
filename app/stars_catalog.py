@@ -58,6 +58,17 @@ STARS_PACKAGES: tuple[StarsPackage, ...] = (
         text_emoji=TextEmojis.STARS_ITEM,
     ),
     StarsPackage(
+        slug="stars_250",
+        name="250 TG Stars",
+        button_label="250 · 285 ₽",
+        price_rub=285,
+        price_usdt=2.91,
+        short_description="Пополнение баланса на 250 Telegram Stars",
+        features=_STARS_FEATURES,
+        button_icon_id=ButtonIcons.STARS,
+        text_emoji=TextEmojis.STARS_ITEM,
+    ),
+    StarsPackage(
         slug="stars_500",
         name="500 TG Stars",
         button_label="500 · 570 ₽",
