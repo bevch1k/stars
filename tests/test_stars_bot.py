@@ -18,7 +18,6 @@ from app.handlers.stars import (
     build_stars_package_text,
 )
 from app.keyboards.buy import get_currency_keyboard
-from app.keyboards.main_menu import get_main_menu_keyboard
 from app.keyboards.stars import (
     get_stars_package_detail_keyboard,
     get_stars_packages_keyboard,
@@ -34,19 +33,13 @@ from app.text_crypto import obfuscate_plain
 
 
 class TestStarsBot(unittest.TestCase):
-    def test_main_menu_and_stars_keyboards(self) -> None:
-        main_kb = get_main_menu_keyboard()
-        self.assertEqual(main_kb.inline_keyboard[0][0].text, obfuscate_plain("Купить TG Stars"))
-        self.assertEqual(main_kb.inline_keyboard[0][0].callback_data, "menu:stars")
-        self.assertEqual(main_kb.inline_keyboard[0][0].icon_custom_emoji_id, ButtonIcons.STARS)
-        self.assertEqual(main_kb.inline_keyboard[1][0].callback_data, "menu:more")
-
+    def test_stars_keyboards(self) -> None:
         stars_kb = get_stars_packages_keyboard()
         self.assertEqual(stars_kb.inline_keyboard[0][0].callback_data, "sp:pkg:stars_50")
-        self.assertEqual(stars_kb.inline_keyboard[-2][0].text, obfuscate_plain("Своё Количество"))
-        self.assertEqual(stars_kb.inline_keyboard[-2][0].style, "success")
-        self.assertEqual(stars_kb.inline_keyboard[-2][0].icon_custom_emoji_id, ButtonIcons.CUSTOM_STARS)
-        self.assertEqual(stars_kb.inline_keyboard[-1][0].callback_data, "menu:main")
+        self.assertEqual(stars_kb.inline_keyboard[-1][0].text, obfuscate_plain("Своё Количество"))
+        self.assertEqual(stars_kb.inline_keyboard[-1][0].style, "success")
+        self.assertEqual(stars_kb.inline_keyboard[-1][0].icon_custom_emoji_id, ButtonIcons.CUSTOM_STARS)
+        self.assertEqual(stars_kb.inline_keyboard[-1][0].callback_data, "sp:stars:custom")
 
         recipient_kb = get_stars_recipient_keyboard("tester")
         self.assertEqual(recipient_kb.inline_keyboard[0][0].text, obfuscate_plain("Мой Аккаунт"))

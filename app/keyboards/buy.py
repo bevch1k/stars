@@ -11,7 +11,7 @@ def _back_callback_for_slug(product_slug: str | None) -> str:
         product_slug is not None and product_slug.startswith("stars_custom_")
     ):
         return f"sp:info:{product_slug}"
-    return "menu:main"
+    return "menu:stars"
 
 
 def get_currency_keyboard(

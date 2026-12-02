@@ -23,13 +23,18 @@ def get_stars_packages_keyboard() -> InlineKeyboardMarkup:
         style="success",
     )
     rows.append(1)
+    builder.adjust(*rows)
+    return builder.as_markup()
+
+
+def get_back_to_menu_keyboard(label: str = "Назад в меню") -> InlineKeyboardMarkup:
+    """Build a single-button keyboard returning to the TG Stars menu."""
+    builder = InlineKeyboardBuilder()
     builder.button(
-        text=obfuscate_plain("Назад в меню"),
-        callback_data="menu:main",
+        text=obfuscate_plain(label),
+        callback_data="menu:stars",
         icon_custom_emoji_id=ButtonIcons.BACK,
     )
-    rows.append(1)
-    builder.adjust(*rows)
     return builder.as_markup()
 
 

@@ -10,7 +10,6 @@ from app.config import Settings
 from app.database import upsert_product
 from app.emoji import TextEmojis, tg_emoji
 from app.handlers.buy import render_currency_selection
-from app.handlers.start import LISTING_DIVIDER
 from app.keyboards.stars import (
     get_buy_back_keyboard,
     get_custom_stars_prompt_keyboard,
@@ -35,6 +34,21 @@ _PROMPT_EMOJI = tg_emoji("5886451926995833684", "👇")
 _RECIPIENT_EMOJI = tg_emoji("5883964170268840032", "👤")
 _PRICE_EMOJI = tg_emoji("5778318458802409852", "💵")
 _USERNAME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9_]{4,31}$")
+LISTING_DIVIDER = "".join(
+    tg_emoji(emoji_id, "🔆")
+    for emoji_id in (
+        "5316955666026352421",
+        "5318946490742230306",
+        "5318946490742230306",
+        "5318946490742230306",
+        "5318946490742230306",
+        "5318946490742230306",
+        "5318946490742230306",
+        "5318946490742230306",
+        "5318946490742230306",
+        "5318955102151656972",
+    )
+)
 
 
 class StarsOrderState(StatesGroup):

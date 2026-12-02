@@ -18,7 +18,7 @@ from app.keyboards.buy import (
     get_currency_keyboard,
     get_invoice_keyboard,
 )
-from app.keyboards.main_menu import get_back_to_menu_keyboard
+from app.keyboards.stars import get_back_to_menu_keyboard
 from app.services.ton_payments import (
     TON_DECIMALS,
     USDT_DECIMALS,
